@@ -1,0 +1,78 @@
+==============================================================================
+ANÁLISE DE FALTAS — PASSFIT
+==============================================================================
+Base: 2026_12_04_passfit_reservas.csv | 900 reservas | período: 2026-03 a 2026-05
+Taxa de faltas geral: 10.6%
+
+RESUMO DAS HIPÓTESES (probit, efeitos marginais médios, erros robustos)
+hipotese                                   enunciado                                                                                                         evidencia                                                         resultado
+      H1                      Lembrete reduz a falta                                                                                      AME = -7.37 p.p. (p = 0.001)                                                        Confirmada
+      H2           Mais antecedência aumenta a falta                                                                                      AME = +1.99 p.p. (p = 0.000)                                                        Confirmada
+     H2b    Lembrete atenua o efeito da antecedência                                                                                      AME = -1.24 p.p. (p = 0.004)                                                        Confirmada
+      H3                    Corporativos faltam mais                                                                                      AME = +3.72 p.p. (p = 0.058)                                                        Confirmada
+      H4 Horário e dia da semana influenciam a falta faixa_horario: chi2 = 3.0, p = 0.385 | dia_semana: chi2 = 8.5, p = 0.201 | Noite vs Manhã: +3.43 p.p. (p = 0.086) Não confirmada (horário e dia não são significativos em conjunto)
+
+EFEITOS MARGINAIS MÉDIOS (p.p. na probabilidade de falta)
+   hipotese                                 fator  AME_pp  erro_padrao_pp  p_valor
+         H1                      Lembrete enviado  -7.365           2.156    0.001
+         H2                +1 dia de antecedência   1.995           0.204    0.000
+         H2     Reservar 7 dias antes (vs no dia)  14.996           1.841    0.000
+        H2b +1 dia de antecedência (sem lembrete)   2.737           0.360    0.000
+        H2b +1 dia de antecedência (com lembrete)   1.494           0.260    0.000
+        H2b        Diferença (com − sem lembrete)  -1.244           0.437    0.004
+         H3                Assinatura corporativa   3.717           1.964    0.058
+         H4                       Horário: Almoco   1.103           2.508    0.660
+         H4                        Horário: Tarde   2.517           2.690    0.349
+         H4                        Horário: Noite   3.426           1.998    0.086
+         H4                            Dia: Terca  -7.211           3.290    0.028
+         H4                           Dia: Quarta  -3.138           3.439    0.361
+         H4                           Dia: Quinta  -4.302           3.160    0.173
+         H4                            Dia: Sexta  -0.647           3.441    0.851
+         H4                           Dia: Sabado  -1.433           3.247    0.659
+         H4                          Dia: Domingo  -6.722           3.110    0.031
+Diagnóstico           Antecedência não registrada   8.524           6.479    0.188
+
+TESTES DE WALD CONJUNTOS
+                                    teste  estatistica_chi2  graus_liberdade  p_valor
+    Todas as dummies de faixa_horario = 0            3.0426                3   0.3851
+       Todas as dummies de dia_semana = 0            8.5465                6   0.2007
+       Todas as dummies de modalidade = 0            2.1404                4   0.7100
+Todas as dummies de academia_parceira = 0            2.9771                3   0.3952
+              Todas as dummies de mes = 0            1.5690                2   0.4564
+
+AJUSTE DO MODELO
+                                 medida       valor
+                            Observações         900
+                             Parâmetros          24
+                    Log-verossimilhança -213.710934
+     Log-verossimilhança (só constante) -303.408949
+                  Pseudo-R² de McFadden    0.295634
+Teste LR (chi2) de significância global  179.396029
+                    p-valor do teste LR         0.0
+ AUC (capacidade de separar quem falta)    0.855417
+               % de acertos (corte 50%)   91.222222
+% de acertos (corte = taxa média 10.6%)   80.333333
+                              Convergiu        True
+
+ROBUSTEZ (probit x logit x MQO)
+   hipotese                                 fator  probit_AME_pp  probit_p  logit_AME_pp  logit_p  MQO_AME_pp  MQO_p mesmo_sinal_nos_3
+         H1                      Lembrete enviado         -7.365     0.001        -7.366    0.001      -7.386  0.002               Sim
+         H2                +1 dia de antecedência          1.995     0.000         1.876    0.000       3.258  0.000               Sim
+         H2     Reservar 7 dias antes (vs no dia)         14.996     0.000        13.604    0.000      22.807  0.000               Sim
+        H2b +1 dia de antecedência (sem lembrete)          2.737     0.000         2.534    0.000       4.524  0.000               Sim
+        H2b +1 dia de antecedência (com lembrete)          1.494     0.000         1.446    0.000       2.423  0.000               Sim
+        H2b        Diferença (com − sem lembrete)         -1.244     0.004        -1.088    0.009      -2.100  0.005               Sim
+         H3                Assinatura corporativa          3.717     0.058         3.734    0.063       4.575  0.050               Sim
+         H4                       Horário: Almoco          1.103     0.660         0.914    0.725       2.463  0.390               Sim
+         H4                        Horário: Tarde          2.517     0.349         1.853    0.496       2.246  0.403               Sim
+         H4                        Horário: Noite          3.426     0.086         2.963    0.158       3.327  0.117               Sim
+         H4                            Dia: Terca         -7.211     0.028        -8.280    0.018      -8.771  0.008               Sim
+         H4                           Dia: Quarta         -3.138     0.361        -4.422    0.216      -4.603  0.184               Sim
+         H4                           Dia: Quinta         -4.302     0.173        -4.681    0.141      -4.453  0.202               Sim
+         H4                            Dia: Sexta         -0.647     0.851        -0.828    0.815      -0.354  0.919               Sim
+         H4                           Dia: Sabado         -1.433     0.659        -1.540    0.637      -1.595  0.658               Sim
+         H4                          Dia: Domingo         -6.722     0.031        -7.128    0.024      -7.130  0.037               Sim
+Diagnóstico           Antecedência não registrada          8.524     0.188         9.865    0.192      11.021  0.063               Sim
+
+Observação: dados observacionais. Os efeitos indicam associação controlada, não causalidade.
+Se o lembrete não é enviado ao acaso, confirme o efeito com um teste A/B.

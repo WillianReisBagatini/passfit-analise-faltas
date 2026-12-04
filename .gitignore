@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Resultados gerados ao rodar o script localmente
+resultados_passfit/
+
+# Base de dados (não versionar dados de reservas)
+dados/*.csv
+dados/*.xlsx
+dados/*.ods
